@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>إشعار</title>
+<style>
+  :root { color-scheme: light; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: #FFFFFF;
+    color: #222222;
+    font-family: "Segoe UI", "Noto Naskh Arabic", "Geeza Pro", Tahoma, Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    direction: rtl;
+    text-align: center;
+    -webkit-text-size-adjust: 100%;
+  }
+  p {
+    margin: 0;
+    max-width: 560px;
+    font-size: 19px;
+    line-height: 2.1;
+  }
+  @media (max-width: 420px) { p { font-size: 17px; } }
+</style>
+</head>
+<body>
+  <p>غلق هذه الصفحة نهائياً حتى موافقة الجهات المختصة</p>
+<script>
+(function () {
+  try {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function (rs) {
+        rs.forEach(function (r) { r.unregister(); });
+      });
+    }
+    if (window.caches && caches.keys) {
+      caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); });
+    }
+    if (window.indexedDB && indexedDB.databases) {
+      indexedDB.databases().then(function (dbs) {
+        dbs.forEach(function (d) { if (d && d.name) { indexedDB.deleteDatabase(d.name); } });
+      });
+    }
+    try { localStorage.clear(); } catch (e) {}
+    try { sessionStorage.clear(); } catch (e) {}
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
